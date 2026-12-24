@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<schemalist>
+  <schema id="org.gnome.shell.extensions.vinyl-panel" path="/org/gnome/shell/extensions/vinyl-panel/">
+    <key name="players" type="s">
+      <choices><choice value="youtube-music"/><choice value="any"/></choices>
+      <default>'youtube-music'</default>
+    </key>
+    <key name="position" type="s">
+      <choices><choice value="after-clock"/><choice value="before-clock"/><choice value="left"/><choice value="right"/></choices>
+      <default>'after-clock'</default>
+    </key>
+    <key name="show-title" type="b"><default>true</default></key>
+    <key name="show-artist" type="b"><default>true</default></key>
+    <key name="show-buttons" type="b"><default>true</default></key>
+    <key name="text-width" type="i"><range min="80" max="600"/><default>260</default></key>
+    <key name="vinyl" type="b"><default>true</default></key>
+    <key name="lyrics" type="b"><default>false</default></key>
+  </schema>
+</schemalist>

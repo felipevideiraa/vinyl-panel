@@ -1,0 +1,171 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the vinyl-panel package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: vinyl-panel\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-24 12:43-0300\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: src/card.js:31
+msgid "Preferences"
+msgstr ""
+
+#: src/card.js:33
+msgid "Show the player"
+msgstr ""
+
+#: src/card.js:57 src/card.js:149
+msgid "Like"
+msgstr ""
+
+#: src/card.js:58
+msgid "Show lyrics"
+msgstr ""
+
+#: src/card.js:69
+msgid "Position in the track"
+msgstr ""
+
+#: src/card.js:81
+msgid "Shuffle"
+msgstr ""
+
+#: src/card.js:82 src/card.js:140 src/indicator.js:43 src/indicator.js:68
+msgid "Play"
+msgstr ""
+
+#: src/card.js:83
+msgid "Repeat"
+msgstr ""
+
+#: src/card.js:85 src/indicator.js:42
+msgid "Previous"
+msgstr ""
+
+#: src/card.js:87 src/indicator.js:44
+msgid "Next"
+msgstr ""
+
+#: src/card.js:140 src/indicator.js:68
+msgid "Pause"
+msgstr ""
+
+#: src/card.js:143
+msgid "Repeating all"
+msgstr ""
+
+#: src/card.js:143
+msgid "Repeating this track"
+msgstr ""
+
+#: src/card.js:143
+msgid "Repeat off"
+msgstr ""
+
+#: src/card.js:149
+msgid "Remove like"
+msgstr ""
+
+#: src/card.js:184
+msgid "Looking for lyrics…"
+msgstr ""
+
+#: src/card.js:189
+msgid "Could not get the lyrics"
+msgstr ""
+
+#: src/card.js:189
+msgid "No synced lyrics"
+msgstr ""
+
+#: src/indicator.js:90
+#, javascript-format
+msgid "Volume %d%%"
+msgstr ""
+
+#: src/prefs.js:24
+msgid "Top bar"
+msgstr ""
+
+#: src/prefs.js:25
+msgid "Players"
+msgstr ""
+
+#: src/prefs.js:25
+msgid "YouTube Music apps"
+msgstr ""
+
+#: src/prefs.js:25
+msgid "Any media player"
+msgstr ""
+
+#: src/prefs.js:26
+msgid "Position"
+msgstr ""
+
+#: src/prefs.js:26
+msgid "Right of the clock"
+msgstr ""
+
+#: src/prefs.js:26
+msgid "Left of the clock"
+msgstr ""
+
+#: src/prefs.js:27
+msgid "Left corner"
+msgstr ""
+
+#: src/prefs.js:27
+msgid "Right corner"
+msgstr ""
+
+#: src/prefs.js:28
+msgid "Track title"
+msgstr ""
+
+#: src/prefs.js:29
+msgid "Artist"
+msgstr ""
+
+#: src/prefs.js:30
+msgid "Previous, play and next buttons"
+msgstr ""
+
+#: src/prefs.js:31
+msgid "Maximum text width"
+msgstr ""
+
+#: src/prefs.js:31
+msgid "In pixels"
+msgstr ""
+
+#: src/prefs.js:35
+msgid "Card"
+msgstr ""
+
+#: src/prefs.js:36
+msgid "Spinning vinyl cover"
+msgstr ""
+
+#: src/prefs.js:36
+msgid "When off, the cover is square and still"
+msgstr ""
+
+#: src/prefs.js:37
+msgid "Synced lyrics"
+msgstr ""
+
+#: src/prefs.js:37
+msgid "Sends the track title and artist to lrclib.net"
+msgstr ""

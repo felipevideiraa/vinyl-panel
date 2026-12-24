@@ -1,0 +1,172 @@
+# Portuguese translations for vinyl-panel package
+# Traduções em português brasileiro para o pacote vinyl-panel.
+# Copyright (C) 2026 THE vinyl-panel'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the vinyl-panel package.
+# Automatically generated, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: vinyl-panel\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-24 12:43-0300\n"
+"PO-Revision-Date: 2026-12-24 12:43-0300\n"
+"Last-Translator: Automatically generated\n"
+"Language-Team: none\n"
+"Language: pt_BR\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#: src/card.js:31
+msgid "Preferences"
+msgstr "Preferências"
+
+#: src/card.js:33
+msgid "Show the player"
+msgstr "Abrir o player"
+
+#: src/card.js:57 src/card.js:149
+msgid "Like"
+msgstr "Curtir"
+
+#: src/card.js:58
+msgid "Show lyrics"
+msgstr "Mostrar letra"
+
+#: src/card.js:69
+msgid "Position in the track"
+msgstr "Posição na música"
+
+#: src/card.js:81
+msgid "Shuffle"
+msgstr "Aleatório"
+
+#: src/card.js:82 src/card.js:140 src/indicator.js:43 src/indicator.js:68
+msgid "Play"
+msgstr "Tocar"
+
+#: src/card.js:83
+msgid "Repeat"
+msgstr "Repetir"
+
+#: src/card.js:85 src/indicator.js:42
+msgid "Previous"
+msgstr "Anterior"
+
+#: src/card.js:87 src/indicator.js:44
+msgid "Next"
+msgstr "Próxima"
+
+#: src/card.js:140 src/indicator.js:68
+msgid "Pause"
+msgstr "Pausar"
+
+#: src/card.js:143
+msgid "Repeating all"
+msgstr "Repetindo tudo"
+
+#: src/card.js:143
+msgid "Repeating this track"
+msgstr "Repetindo esta música"
+
+#: src/card.js:143
+msgid "Repeat off"
+msgstr "Repetição desativada"
+
+#: src/card.js:149
+msgid "Remove like"
+msgstr "Remover curtida"
+
+#: src/card.js:184
+msgid "Looking for lyrics…"
+msgstr "Buscando letra…"
+
+#: src/card.js:189
+msgid "Could not get the lyrics"
+msgstr "Não foi possível buscar a letra"
+
+#: src/card.js:189
+msgid "No synced lyrics"
+msgstr "Sem letra sincronizada"
+
+#: src/indicator.js:90
+#, javascript-format
+msgid "Volume %d%%"
+msgstr "Volume %d%%"
+
+#: src/prefs.js:24
+msgid "Top bar"
+msgstr "Barra do topo"
+
+#: src/prefs.js:25
+msgid "Players"
+msgstr "Players"
+
+#: src/prefs.js:25
+msgid "YouTube Music apps"
+msgstr "Apps do YouTube Music"
+
+#: src/prefs.js:25
+msgid "Any media player"
+msgstr "Qualquer player de mídia"
+
+#: src/prefs.js:26
+msgid "Position"
+msgstr "Posição"
+
+#: src/prefs.js:26
+msgid "Right of the clock"
+msgstr "À direita do relógio"
+
+#: src/prefs.js:26
+msgid "Left of the clock"
+msgstr "À esquerda do relógio"
+
+#: src/prefs.js:27
+msgid "Left corner"
+msgstr "Canto esquerdo"
+
+#: src/prefs.js:27
+msgid "Right corner"
+msgstr "Canto direito"
+
+#: src/prefs.js:28
+msgid "Track title"
+msgstr "Nome da música"
+
+#: src/prefs.js:29
+msgid "Artist"
+msgstr "Artista"
+
+#: src/prefs.js:30
+msgid "Previous, play and next buttons"
+msgstr "Botões anterior, tocar e próxima"
+
+#: src/prefs.js:31
+msgid "Maximum text width"
+msgstr "Largura máxima do texto"
+
+#: src/prefs.js:31
+msgid "In pixels"
+msgstr "Em pixels"
+
+#: src/prefs.js:35
+msgid "Card"
+msgstr "Cartão"
+
+#: src/prefs.js:36
+msgid "Spinning vinyl cover"
+msgstr "Capa em vinil girando"
+
+#: src/prefs.js:36
+msgid "When off, the cover is square and still"
+msgstr "Desligado, a capa fica quadrada e parada"
+
+#: src/prefs.js:37
+msgid "Synced lyrics"
+msgstr "Letra sincronizada"
+
+#: src/prefs.js:37
+msgid "Sends the track title and artist to lrclib.net"
+msgstr "Envia o nome da música e do artista ao lrclib.net"
