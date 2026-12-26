@@ -31,6 +31,17 @@ cd vinyl-panel
 
 Log out and back in, then turn on **Vinyl Panel** in the Extensions app.
 
+## Vinyl Player, the companion app
+
+[`player/`](player/) has the source of Vinyl Player, an unofficial YouTube Music window that supports every control of the card, including like,
+shuffle and repeat. It is optional: the extension works without it.
+
+- **Snap:** `vinyl-player` was sent to the Snap Store and is waiting for review, so it cannot be installed from there yet. Until then,
+  build it with `cd player && ./build.sh --install`.
+- **Signing in:** on Google's sign-in page, the app identifies itself as Firefox, because Google does not allow signing in inside embedded
+  browsers. You do not need Firefox installed. Google may block this at any time.
+- **Without an account**, YouTube may stop a track after less than a minute.
+
 ## Privacy
 
 There is no telemetry. The extension downloads the cover from the address given by the player. When you turn on lyrics (off by default),

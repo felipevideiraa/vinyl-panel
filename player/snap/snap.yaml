@@ -1,0 +1,52 @@
+name: vinyl-player
+title: Vinyl Player
+version: '1.1.0'
+summary: Unofficial YouTube Music window with native media controls
+description: |
+  Listen to YouTube Music in its own window, controlled from the GNOME panel,
+  the lock screen and the media keys (MPRIS): cover, previous, play, next,
+  position, volume, shuffle and repeat. Music keeps playing when you close the window.
+
+  Signing in: on Google's sign-in page, this app identifies itself as Firefox,
+  because Google does not allow signing in inside embedded browsers. You do not
+  need Firefox installed. Google may block this at any time.
+
+  Without an account, YouTube may stop a track after less than a minute.
+
+  Goes well with the Vinyl Panel extension for GNOME Shell.
+
+  Unofficial app, not affiliated with or endorsed by Google or YouTube.
+  YouTube Music is a trademark of Google LLC.
+license: GPL-2.0-or-later
+base: core24
+architectures: [amd64]
+confinement: strict
+grade: stable
+assumes: [command-chain, snapd2.43]
+apps:
+  vinyl-player:
+    command: app/vinyl-player
+    command-chain:
+      - snap/command-chain/gpu-2404-wrapper
+      - snap/command-chain/desktop-launch
+    plugs: [desktop, desktop-legacy, gsettings, opengl, wayland, x11, browser-support, network, audio-playback]
+    slots: [mpris]
+environment:
+  SNAP_DESKTOP_RUNTIME: $SNAP/gnome-platform
+  GTK_USE_PORTAL: '1'
+  TMPDIR: $XDG_RUNTIME_DIR
+  LD_LIBRARY_PATH: ${SNAP_LIBRARY_PATH}${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}
+plugs:
+  browser-support:
+    allow-sandbox: true
+  desktop:
+    mount-host-font-cache: false
+  gtk-3-themes: {interface: content, target: $SNAP/data-dir/themes, default-provider: gtk-common-themes}
+  icon-themes: {interface: content, target: $SNAP/data-dir/icons, default-provider: gtk-common-themes}
+  sound-themes: {interface: content, target: $SNAP/data-dir/sounds, default-provider: gtk-common-themes}
+  gnome-46-2404: {interface: content, target: $SNAP/gnome-platform, default-provider: gnome-46-2404}
+  gpu-2404: {interface: content, target: $SNAP/gpu-2404, default-provider: mesa-2404}
+slots:
+  mpris:
+    interface: mpris
+    name: vinyl-player

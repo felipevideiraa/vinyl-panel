@@ -1,0 +1,4 @@
+#!/bin/bash
+d="$SNAP/gnome-platform/command-chain/desktop-launch"
+if [ ! -f "$d" ]; then echo "Connect the gnome-46-2404 snap" >&2; exit 1; fi
+exec "$d" "$@"

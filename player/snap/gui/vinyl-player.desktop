@@ -1,0 +1,29 @@
+[Desktop Entry]
+Type=Application
+Name=Vinyl Player
+GenericName=Music player
+GenericName[pt_BR]=Player de música
+Comment=Unofficial YouTube Music window with native media controls
+Comment[pt_BR]=Janela não oficial do YouTube Music com controles de mídia nativos
+Exec=vinyl-player
+Icon=${SNAP}/meta/gui/vinyl-player.png
+StartupWMClass=vinyl-player_vinyl-player
+Categories=AudioVideo;Audio;Music;Player;
+Keywords=youtube;music;player;ytmusic;
+StartupNotify=true
+Actions=repeat-all;repeat-one;repeat-off;
+
+[Desktop Action repeat-all]
+Name=Repeat all
+Name[pt_BR]=Repetir tudo
+Exec=vinyl-player --repeat=ALL
+
+[Desktop Action repeat-one]
+Name=Repeat this track
+Name[pt_BR]=Repetir esta música
+Exec=vinyl-player --repeat=ONE
+
+[Desktop Action repeat-off]
+Name=Repeat off
+Name[pt_BR]=Desativar repetição
+Exec=vinyl-player --repeat=NONE

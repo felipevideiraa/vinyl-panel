@@ -1,0 +1,5 @@
+#!/bin/bash
+# Uses Mesa from the mesa-2404 snap; without it, runs without acceleration.
+w="$SNAP/gpu-2404/bin/gpu-2404-provider-wrapper"
+[ -x "$w" ] && exec "$w" "$@"
+exec "$@"
