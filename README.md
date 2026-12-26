@@ -1,5 +1,7 @@
 # Vinyl Panel
 
+**English** | [Português (Brasil)](README.pt-BR.md)
+
 A GNOME Shell extension that puts YouTube Music next to the clock: current track, controls and a card with a spinning vinyl cover.
 
 ![The track next to the clock, and the open card with and without lyrics](docs/screenshot.png)
@@ -13,7 +15,8 @@ A GNOME Shell extension that puts YouTube Music next to the clock: current track
 
 ## Which players work
 
-Any app that exposes the standard Linux media controls (MPRIS). By default only apps with "YouTube Music" in their name are shown.
+Any app that exposes the standard Linux media controls (MPRIS). By default only Vinyl Player and apps with "YouTube Music" in
+their name are shown.
 Using it in a browser, or with another app? Choose **Any media player** in the preferences.
 
 Shuffle, repeat, volume and seeking only appear or work when the player offers them. The like button needs a `ToggleLike` method on the
