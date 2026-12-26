@@ -21,15 +21,15 @@ player's `org.mpris.MediaPlayer2.Player` interface, which is not part of the MPR
 
 ## Install
 
-Requires GNOME 50, the only version tested so far. Download the `.zip` from the Releases page and run:
+Requires GNOME 50, the only version tested so far, plus `git` and `gettext`.
 
 ```bash
-gnome-extensions install --force vinyl-panel*.shell-extension.zip
+git clone https://github.com/felipevideiraa/vinyl-panel.git
+cd vinyl-panel
+./build.sh --install
 ```
 
 Log out and back in, then turn on **Vinyl Panel** in the Extensions app.
-
-To build it yourself, run `./build.sh --install` (needs `gnome-extensions` and `gettext`).
 
 ## Privacy
 
