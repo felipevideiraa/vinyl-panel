@@ -8,7 +8,7 @@ const PREFIX = 'org.mpris.MediaPlayer2';
 const PATH = '/org/mpris/MediaPlayer2';
 const IFACE = 'org.mpris.MediaPlayer2.Player';
 const PROPERTIES = 'org.freedesktop.DBus.Properties';
-const YOUTUBE_MUSIC = /youtube[-_ ]?music|ytmusic|ytmdesktop/i;
+const YOUTUBE_MUSIC = /youtube[-_ ]?music|ytmusic|ytmdesktop|vinyl[-_ ]?player/i;
 const NEXT_LOOP = {None: 'Playlist', Playlist: 'Track', Track: 'None'};
 
 export class Player extends EventEmitter {
