@@ -54,6 +54,7 @@ it sends the track title and artist to [lrclib.net](https://lrclib.net).
 
 ```bash
 ./build.sh && test/run.sh
+test/two-monitors.sh   # panel buttons on a second monitor; downloads Multi Monitor Bar
 ```
 
 The tests run in a separate, invisible GNOME Shell with a fake player, without touching your session. They need `gjs`, `python3` and

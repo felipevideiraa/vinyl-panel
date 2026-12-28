@@ -78,6 +78,31 @@ export const Indicator = GObject.registerClass({GTypeName: 'VinylPanelIndicator'
         this._icon.visible = !text; // without text, an icon remains to be clicked
     }
 
+    // On extra monitors, Multi Monitor Bar shows only a picture of this indicator and opens the card on any click.
+    // Each copy connects to our 'destroy' signal passing itself: that is where it gets working buttons and volume.
+    connectObject(...args) {
+        const copy = args.at(-1);
+        if (copy instanceof Clutter.Actor && copy !== this && copy._sourceIndicator === this)
+            copy.connect('captured-event', (_c, event) => this._onCopyEvent(copy, event));
+        return super.connectObject(...args);
+    }
+
+    _onCopyEvent(copy, event) {
+        if (event.type() === Clutter.EventType.SCROLL) return this.vfunc_scroll_event(event);
+        if (event.type() !== Clutter.EventType.BUTTON_PRESS || event.get_button() !== Clutter.BUTTON_PRIMARY || !this._buttons.visible)
+            return Clutter.EVENT_PROPAGATE;
+        const box = this._buttons.get_parent();
+        const find = a => a instanceof Clutter.Clone && a.source === box ? a : a.get_children().map(find).find(Boolean);
+        const picture = find(copy);
+        const [ok, px] = picture?.transform_stage_point(...event.get_coords()) ?? [false, 0];
+        if (!ok || !picture.width) return Clutter.EVENT_PROPAGATE;
+        const x = px * box.width / picture.width - this._buttons.x;
+        const button = this._buttons.get_children().find(b => x >= b.x && x < b.x + b.width);
+        if (!button) return Clutter.EVENT_PROPAGATE; // on the text: open the card
+        button.emit('clicked', 1);
+        return Clutter.EVENT_STOP;
+    }
+
     // Scrolling over the track changes the volume.
     vfunc_scroll_event(event) {
         if (event.get_flags() & Clutter.EventFlags.FLAG_POINTER_EMULATED) return Clutter.EVENT_PROPAGATE;

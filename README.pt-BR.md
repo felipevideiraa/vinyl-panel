@@ -54,6 +54,7 @@ da música e do artista ao [lrclib.net](https://lrclib.net).
 
 ```bash
 ./build.sh && test/run.sh
+test/two-monitors.sh   # botões da barra num segundo monitor; baixa a Multi Monitor Bar
 ```
 
 Os testes rodam num GNOME Shell separado e invisível, com um player falso, sem mexer na sua sessão. Eles precisam de `gjs`, `python3` e
