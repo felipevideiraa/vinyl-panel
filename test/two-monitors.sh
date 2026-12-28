@@ -50,6 +50,8 @@ round() {
   js 'click(B(1))' >/dev/null; ok "$1: play" "$(last)" "CMD Playing"
   js 'click(B(2))' >/dev/null; ok "$1: next" "$(last)" "CMD next"
   js 'click(B(0))' >/dev/null; ok "$1: previous" "$(last)" "CMD previous"
+  js 'go(B(1))' >/dev/null; sleep .4; ok "$1: only the button under the pointer lights up" "$(js 'I()._buttons.get_children().map(b=>b.hover).join()')" false,true,false
+  js 'V.notify_absolute_motion(T(),2500,600)' >/dev/null; sleep .4; ok "$1: goes out on leave" "$(js 'I()._buttons.get_children().some(b=>b.hover)')" false
   ok "$1: buttons do not open the card" "$(js 'I().menu.isOpen')" false
 }
 round normal; shot two-buttons

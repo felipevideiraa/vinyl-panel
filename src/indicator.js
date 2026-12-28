@@ -83,21 +83,37 @@ export const Indicator = GObject.registerClass({GTypeName: 'VinylPanelIndicator'
     connectObject(...args) {
         const copy = args.at(-1);
         if (copy instanceof Clutter.Actor && copy !== this && copy._sourceIndicator === this)
-            copy.connect('captured-event', (_c, event) => this._onCopyEvent(copy, event));
+            this._connectCopy(copy);
         return super.connectObject(...args);
     }
 
-    _onCopyEvent(copy, event) {
-        if (event.type() === Clutter.EventType.SCROLL) return this.vfunc_scroll_event(event);
-        if (event.type() !== Clutter.EventType.BUTTON_PRESS || event.get_button() !== Clutter.BUTTON_PRIMARY || !this._buttons.visible)
-            return Clutter.EVENT_PROPAGATE;
+    _connectCopy(copy) {
+        copy.connect('captured-event', (_c, event) => this._onCopyEvent(copy, event));
+        copy.connect('notify::hover', () => { if (!copy.hover) this._highlight(null); });
+    }
+
+    // The copy is a picture: lighting up the original button makes the highlight show there.
+    _highlight(button) {
+        for (const b of this._buttons.get_children()) b.hover = b === button;
+    }
+
+    _buttonInCopy(copy, event) {
+        if (!this._buttons.visible) return null;
         const box = this._buttons.get_parent();
         const find = a => a instanceof Clutter.Clone && a.source === box ? a : a.get_children().map(find).find(Boolean);
         const picture = find(copy);
         const [ok, px] = picture?.transform_stage_point(...event.get_coords()) ?? [false, 0];
-        if (!ok || !picture.width) return Clutter.EVENT_PROPAGATE;
+        if (!ok || !picture.width) return null;
         const x = px * box.width / picture.width - this._buttons.x;
-        const button = this._buttons.get_children().find(b => x >= b.x && x < b.x + b.width);
+        return this._buttons.get_children().find(b => x >= b.x && x < b.x + b.width) ?? null;
+    }
+
+    _onCopyEvent(copy, event) {
+        const type = event.type();
+        if (type === Clutter.EventType.SCROLL) return this.vfunc_scroll_event(event);
+        if (type === Clutter.EventType.MOTION) this._highlight(this._buttonInCopy(copy, event));
+        if (type !== Clutter.EventType.BUTTON_PRESS || event.get_button() !== Clutter.BUTTON_PRIMARY) return Clutter.EVENT_PROPAGATE;
+        const button = this._buttonInCopy(copy, event);
         if (!button) return Clutter.EVENT_PROPAGATE; // on the text: open the card
         button.emit('clicked', 1);
         return Clutter.EVENT_STOP;
