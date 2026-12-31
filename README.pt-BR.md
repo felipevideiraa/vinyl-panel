@@ -65,7 +65,8 @@ Para traduzir, copie `po/vinyl-panel.pot` para `po/<idioma>.po` e preencha.
 
 ## Créditos e licença
 
-Inspirada na [Spotify Controller](https://extensions.gnome.org/extension/9315/spotify-controller/).
+Inspirada na [Spotify Controller](https://extensions.gnome.org/extension/9315/spotify-controller/). Muito obrigado a
+[Narkagni](https://github.com/NarkAgni/spotify-controller), que criou uma extensão tão boa, bonita e funcional.
 
 [GPL-2.0-or-later](LICENSE). Projeto não oficial, sem vínculo com o Google ou o YouTube nem aprovação deles.
 YouTube Music é uma marca da Google LLC.

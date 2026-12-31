@@ -1,7 +1,7 @@
 {
   "uuid": "vinyl-panel@felipevideiraa.github.io",
   "name": "Vinyl Panel",
-  "description": "Controls for YouTube Music apps, next to the clock: current track, spinning vinyl cover, wavy progress bar, shuffle, repeat and optional synced lyrics.\n\nWorks with any app that supports MPRIS media controls; choose \"Any media player\" in the preferences to use it with other apps and browsers.\n\nWhen lyrics are turned on (off by default), the track title and artist are sent to lrclib.net.\n\nInspired by Spotify Controller: https://extensions.gnome.org/extension/9315/spotify-controller/\n\nUnofficial project, not affiliated with or endorsed by Google or YouTube.",
+  "description": "Controls for YouTube Music apps, next to the clock: current track, spinning vinyl cover, wavy progress bar, shuffle, repeat and optional synced lyrics.\n\nWorks with any app that supports MPRIS media controls; choose \"Any media player\" in the preferences to use it with other apps and browsers.\n\nWhen lyrics are turned on (off by default), the track title and artist are sent to lrclib.net.\n\nInspired by Spotify Controller. Many thanks to its author, Narkagni, for such a good, beautiful and functional extension: https://extensions.gnome.org/extension/9315/spotify-controller/\n\nUnofficial project, not affiliated with or endorsed by Google or YouTube.",
   "url": "https://github.com/felipevideiraa/vinyl-panel",
   "shell-version": ["50"],
   "settings-schema": "org.gnome.shell.extensions.vinyl-panel",
