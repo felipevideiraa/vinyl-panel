@@ -24,7 +24,7 @@ player's `org.mpris.MediaPlayer2.Player` interface, which is not part of the MPR
 
 ## Install
 
-Requires GNOME 50, the only version tested so far, plus `git` and `gettext`.
+Requires GNOME 46 to 50 (Ubuntu 24.04 to 26.04), plus `git` and `gettext`.
 
 ```bash
 git clone https://github.com/felipevideiraa/vinyl-panel.git
@@ -54,6 +54,7 @@ it sends the track title and artist to [lrclib.net](https://lrclib.net).
 
 ```bash
 ./build.sh && test/run.sh
+test/on-ubuntu.sh noble  # same tests on another Ubuntu's GNOME (noble = 24.04); unpacks ~1.5 GB, needs bubblewrap
 test/two-monitors.sh   # panel buttons on a second monitor; downloads Multi Monitor Bar
 ```
 

@@ -17,7 +17,8 @@ const clock = seconds => {
 
 export const Card = GObject.registerClass({GTypeName: 'VinylPanelCard'}, class extends St.BoxLayout {
     _init(player, network, settings, dir, actions) {
-        super._init({style_class: 'vp-card', orientation: Clutter.Orientation.VERTICAL});
+        super._init({style_class: 'vp-card'});
+        this.layout_manager.orientation = Clutter.Orientation.VERTICAL; // St.BoxLayout:orientation only exists since GNOME 48
         this._player = player;
         this._network = network;
         this._settings = settings;
@@ -28,7 +29,7 @@ export const Card = GObject.registerClass({GTypeName: 'VinylPanelCard'}, class e
         const header = new St.BoxLayout({style_class: 'vp-header'});
         this._app = new St.Label({style_class: 'vp-heading', x_expand: true,
             x_align: Clutter.ActorAlign.CENTER, y_align: Clutter.ActorAlign.CENTER});
-        header.add_child(this._button('emblem-system-symbolic', _('Preferences'), actions.preferences, 'vp-small'));
+        header.add_child(this._button('preferences-system-symbolic', _('Preferences'), actions.preferences, 'vp-small'));
         header.add_child(this._app);
         header.add_child(this._button('window-restore-symbolic', _('Show the player'), actions.raise, 'vp-small'));
         this.add_child(header);
@@ -43,7 +44,8 @@ export const Card = GObject.registerClass({GTypeName: 'VinylPanelCard'}, class e
 
         this._title = this._label('vp-title');
         this._artist = this._label('vp-artist');
-        this._lyricsBox = new St.BoxLayout({style_class: 'vp-lyrics', orientation: Clutter.Orientation.VERTICAL});
+        this._lyricsBox = new St.BoxLayout({style_class: 'vp-lyrics'});
+        this._lyricsBox.layout_manager.orientation = Clutter.Orientation.VERTICAL;
         this._lines = ['vp-line', 'vp-line-current', 'vp-line'].map(c => {
             const l = this._label(c, this._lyricsBox);
             l.clutter_text.line_wrap = c === 'vp-line-current';

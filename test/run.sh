@@ -31,6 +31,7 @@ shot() { gdbus call --session -d org.gnome.Shell.Screenshot -o /org/gnome/Shell/
 last() { sleep .6; grep CMD "$OUT/cmd.log" | tail -1; }
 case "$LANG" in pt_BR*) PAUSE=Pausar ;; *) PAUSE=Pause ;; esac
 for _ in $(seq 40); do [ "$(js "Main.panel.statusArea['$UUID']?.visible")" = true ] && break; sleep .5; done
+for _ in $(seq 20); do [ "$(js 'Main.layoutManager._startingUp')" = false ] && break; sleep .3; done
 js "globalThis.ind=()=>Main.panel.statusArea['$UUID']; globalThis.I=ind(); Main.overview.hide(); globalThis.C=I._card; globalThis.S=I._settings;
 globalThis.Clutter=imports.gi.Clutter; globalThis.clock=Main.panel.statusArea.dateMenu.container;
 globalThis.centered=()=>Math.abs(clock.get_transformed_position()[0]+clock.width/2-global.stage.width/2)<=1;

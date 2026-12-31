@@ -24,7 +24,7 @@ esse botão.
 
 ## Instalação
 
-Precisa do GNOME 50, a única versão testada até agora, além de `git` e `gettext`.
+Precisa do GNOME 46 ao 50 (Ubuntu 24.04 ao 26.04), além de `git` e `gettext`.
 
 ```bash
 git clone https://github.com/felipevideiraa/vinyl-panel.git
@@ -54,6 +54,7 @@ da música e do artista ao [lrclib.net](https://lrclib.net).
 
 ```bash
 ./build.sh && test/run.sh
+test/on-ubuntu.sh noble  # os mesmos testes no GNOME de outro Ubuntu (noble = 24.04); ocupa ~1,5 GB e precisa do bubblewrap
 test/two-monitors.sh   # botões da barra num segundo monitor; baixa a Multi Monitor Bar
 ```
 

@@ -13,8 +13,8 @@ import {Player} from './player.js';
 export const Indicator = GObject.registerClass({GTypeName: 'VinylPanelIndicator'}, class extends PanelMenu.Button {
     _init(settings, dir, openPreferences) {
         super._init(0.5, 'Vinyl Panel');
-        // The default gesture opens the menu on press and would swallow the buttons; only the text opens the card.
-        this._clickGesture.set_enabled(false);
+        // By default, a press anywhere opens the menu and would swallow the buttons; only the text opens the card.
+        this._clickGesture?.set_enabled(false); // GNOME 50; before that, see vfunc_event
         this.can_focus = false;
         this._settings = settings;
         this._player = new Player(settings);
@@ -118,6 +118,9 @@ export const Indicator = GObject.registerClass({GTypeName: 'VinylPanelIndicator'
         button.emit('clicked', 1);
         return Clutter.EVENT_STOP;
     }
+
+    // Up to GNOME 49, the panel button opens its menu here.
+    vfunc_event() { return Clutter.EVENT_PROPAGATE; }
 
     // Scrolling over the track changes the volume.
     vfunc_scroll_event(event) {
